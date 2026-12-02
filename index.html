@@ -255,6 +255,18 @@ h2{font-size:var(--step-head);text-wrap:balance}
   .end .links .support{margin-top:0}
   .end .legal{order:4}
 }
+/* Touch: every link at least a thumb high; inline links get the room without moving the text. */
+@media (pointer:coarse){
+  .wordmark,.top nav a.link{padding-block:8px}
+  .top .support{min-height:44px}
+  .end .links a.link{padding-block:10px}
+  .yours .facts a,.others a,.legal a{padding-block:10px}
+}
+/* The narrowest phones: the hero's own button is the download, so the top bar keeps only the tip jar. */
+@media (max-width:380px){
+  .top nav a.link.keep{display:none}
+}
+.phone-note{margin:0 0 16px;max-width:46ch}
 @media (max-width:600px){
   :root{--step-display:17.6vw}
   .hero{min-height:0;display:block}
@@ -293,7 +305,7 @@ h2{font-size:var(--step-head);text-wrap:balance}
   <section class="hero wrap">
     <h1 class="sentence" aria-label="Every frame kept.">
       <span class="line" aria-hidden="true">Every frame</span>
-      <span class="line" aria-hidden="true"><span class="strip"><video muted loop playsinline autoplay preload="metadata" poster="media/strip.jpg" width="1280" height="320"><source src="media/strip.webm" type="video/webm"><source src="media/strip.mp4" type="video/mp4"></video></span><span>kept.</span></span>
+      <span class="line" aria-hidden="true"><span class="strip"><video muted loop playsinline autoplay preload="metadata" poster="media/strip.jpg" width="1600" height="400"><source src="media/strip-sm.webm" type="video/webm" media="(max-width: 700px)"><source src="media/strip-sm.mp4" type="video/mp4" media="(max-width: 700px)"><source src="media/strip.webm" type="video/webm"><source src="media/strip.mp4" type="video/mp4"></video></span><span>kept.</span></span>
     </h1>
     <div class="hero-foot">
       <p class="statement">Seqwence is a video editor that runs on your own PC. Cut, grade, track and caption, then export losslessly, with every finished video checked against the source frame by frame.</p>
@@ -307,9 +319,9 @@ h2{font-size:var(--step-head);text-wrap:balance}
   <section class="open wrap" aria-label="The editor">
     <figure>
       <div class="media shutter" data-shutter>
-        <video muted loop playsinline preload="none" poster="media/editor.jpg" width="1440" height="900" data-play aria-label="The Seqwence editor: the monitor, the timeline and the effect controls, with a sequence playing"><source src="media/editor.webm" type="video/webm"><source src="media/editor.mp4" type="video/mp4"></video>
+        <video muted loop playsinline preload="none" poster="media/editor.jpg" width="1920" height="1200" data-play aria-label="The Seqwence editor playing an edit from a Brawlhalla clip into two Rocket League clips: its colour grade in Effect Controls, the title, the list of effects, and each clip selected in turn"><source src="media/editor-sm.webm" type="video/webm" media="(max-width: 700px)"><source src="media/editor-sm.mp4" type="video/mp4" media="(max-width: 700px)"><source src="media/editor.webm" type="video/webm"><source src="media/editor.mp4" type="video/mp4"></video>
       </div>
-      <figcaption class="muted">The Sequence editor. The monitor shows the edit, the timeline holds the tracks, and Effect Controls holds the selected clip's effects.</figcaption>
+      <figcaption class="muted">The Sequence editor, through a whole edit: the Brawlhalla clip's colour grade, the title above it, the list of effects, and the dissolves into two Rocket League clips.</figcaption>
     </figure>
   </section>
 
@@ -320,12 +332,12 @@ h2{font-size:var(--step-head);text-wrap:balance}
     </div>
     <div class="pass">
       <article class="way">
-        <div class="media rise"><img src="media/clip.webp" alt="The Clip editor: one recording with the parts to keep marked on its timeline, and the Export tab beside it" width="1440" height="900" loading="lazy"></div>
+        <div class="media rise"><img src="media/clip.webp" alt="The Clip editor in the Export layout: the library, one recording with the parts to keep marked on its timeline, and the export settings beside it" width="1440" height="900" loading="lazy"></div>
         <h3 class="rise" style="--i:1">Clip: one recording, untouched</h3>
         <p class="rise" style="--i:2">Mark the parts to keep and export them. Picture and sound stay together, and the result is the file's own frames. With Exact quality on, a job only counts as done when it is identical to the source. It is simple enough for a phone.</p>
       </article>
       <article class="way">
-        <div class="media rise"><img src="media/sequence.webp" alt="The Sequence editor: clips on video and audio tracks, with titles above them" width="1440" height="900" loading="lazy"></div>
+        <div class="media rise"><img src="media/sequence.webp" alt="The Sequence editor in the Sequence layout: the clip to cut from on top, and clips on video and audio tracks across the bottom, with a title above them" width="1440" height="900" loading="lazy"></div>
         <h3 class="rise" style="--i:1">Sequence: a timeline to build on</h3>
         <p class="rise" style="--i:2">Arrange and layer many clips on video and audio tracks. Add effects, titles, tracking and slow motion. Each track moves, trims and splits on its own, and a cut made in Clip is sent across with one button.</p>
       </article>
@@ -356,7 +368,7 @@ h2{font-size:var(--step-head);text-wrap:balance}
       <p class="rise" style="--i:1">Click an object, press Enter when the tint covers it, and its shape is followed on every frame. Where it goes wrong, add a click or paint the shape by hand on that frame.</p>
       <p class="rise" style="--i:2">Then choose how the clip uses it: on its own layer, so effects touch only the object; as a hole the track below shows through; or as the only thing left.</p>
     </div>
-    <div class="show"><div class="media rise"><img src="media/cutout.webp" alt="Cutting out an object: the object tinted on the monitor, and its menu" width="1440" height="900" loading="lazy"></div></div>
+    <div class="show"><div class="media rise"><img src="media/cutout.webp" alt="Cutting out an object in the Colour layout: the object tinted on the large monitor, with Effect Controls and the scopes beside it" width="1440" height="900" loading="lazy"></div></div>
   </section>
 
   <section class="exact" id="effects">
@@ -421,6 +433,7 @@ h2{font-size:var(--step-head);text-wrap:balance}
           <p id="loading" class="meta">Looking up the newest version…</p>
           <noscript><a class="btn" href="https://github.com/RoyaleNite/seqwence-releases/releases">Download Seqwence</a></noscript>
         </div>
+        <p class="phone-note hide" id="phone-note">Seqwence installs on a Windows or Linux PC. Open this page there to download it; then switch on the phone link to edit from this phone.</p>
         <p class="req" id="req">For Windows 10 and 11 (64-bit). The installer asks before it changes anything, and the app offers updates when they come out.</p>
 
         <div class="block hide" id="beta">
@@ -610,6 +623,9 @@ load().catch(() => {
 });
 
 // ---- The page itself ----
+
+// On a phone or tablet: say where Seqwence installs, and what the phone is for.
+if (SYSTEM === "other" && matchMedia("(pointer:coarse)").matches) $("phone-note").classList.remove("hide");
 
 // "Seqwence for ___": the visitor's own system fills the blank.
 $("for").textContent = SYSTEM === "windows" ? "Windows" : SYSTEM === "linux" ? "Linux" : "your PC";
